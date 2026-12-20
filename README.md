@@ -25,39 +25,28 @@ Live: https://greydex1999.github.io/boodschappen/
 
 Zonder database werkt alles lokaal op één toestel (localStorage).
 
-## Live samen delen via Firebase (eenmalig, ±10 minuten)
+## Live samen delen (Firebase staat al klaar)
 
-1. Ga naar console.firebase.google.com en log in met je Google-account.
-2. **Project toevoegen**, naam bijv. `boodschappen-mr`, Analytics mag uit.
-3. Links: **Bouwen → Firestore Database → Database maken**, kies
-   **Productiemodus** en regio `eur3 (europe-west)`.
-4. Links: **Bouwen → Authentication → Aan de slag → Inlogmethode →
-   Anoniem** aanzetten.
-5. Firestore → tabblad **Regels**: plak onderstaande regels en klik
-   **Publiceren**.
-6. Tandwiel → **Projectinstellingen** → onderaan bij "Je apps" klik
-   **</> Web**, registreer de app en kopieer het `firebaseConfig`-blok.
-7. Open de app → **Meer → Live samen delen**, plak de config, kies
-   samen een geheime huishoudcode van minstens 12 tekens en klik
-   **Koppelen**. Romy doet alleen deze stap op haar telefoon, met
-   dezelfde config en code.
+Het Firebase-project (`boodschappen-mr`, Firestore + anonieme auth) is
+al opgezet en de publieke web-config staat standaard in de app. Jullie
+hoeven alleen nog een geheime huishoudcode te kiezen:
 
-Firestore-regels:
+1. Mitchel: open de app → **Meer → Live samen delen**, kies samen een
+   geheime huishoudcode van minstens 12 tekens en tik op
+   **Koppelen en live delen**.
+2. Romy: open de app op haar telefoon → **Meer → Live samen delen**,
+   vul **precies dezelfde code** in en tik op **Koppelen en live
+   delen**. Daarna zien jullie dezelfde lijst en vinken jullie live af.
 
-```
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    match /households/{code} {
-      allow read, write: if request.auth != null
-        && code.size() >= 12;
-    }
-  }
-}
-```
+⚠️ De huishoudcode is het wachtwoord van jullie gedeelde lijst: deel
+hem alleen met elkaar, zet hem nooit in deze repo en stuur hem niet
+door naar anderen. De firebaseConfig in de app is publieke
+web-configuratie, geen geheim; de beveiliging zit in de
+Firestore-regels (alleen ingelogd, code van minstens 12 tekens) en in
+de geheimhouding van de code.
 
-De huishoudcode werkt als wachtwoord: deel hem alleen met elkaar en
-zet hem nooit in deze repo.
+Wie een eigen Firebase-project wil gebruiken, kan onder
+"Geavanceerd" in de app een eigen firebaseConfig plakken.
 
 ## Op het beginscherm zetten
 
