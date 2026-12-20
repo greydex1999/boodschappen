@@ -13,13 +13,22 @@ Live: https://greydex1999.github.io/boodschappen/
   vrijdag normaal, weekend max 20 min en 1x niet thuis kan aan).
   Gerechten hebben een afwas-score (geen vaatwasser) en groentezakken
   worden over twee dagen verdeeld tegen weggooien.
-- **Lijst**: automatisch gesplitst. Goedkoopste winkel wint;
-  Vomar-standaard is kipfilet, kaas, salami, brood, groente, melk en
-  Optimel, de rest gaat standaard naar Picnic. De Vomar-lijst staat
-  op looproute door de winkel.
-- **Prijzen**: Vomar-prijzen vul je zelf in. Picnic-prijzen haalt Dex
-  later automatisch op en zet ze in de database, met de datum van
-  controle erbij. Er staan geen inloggegevens in deze app of repo.
+- **Lijst**: automatisch gesplitst, zonder prijzen in te vullen.
+  Vaste Vomar-producten zijn kipfilet, kaas, salami, brood, groente,
+  melk en Optimel (plus de categorieën groente/brood/vleeswaren/
+  zuivel), de rest gaat standaard naar Picnic. Met één tik op
+  "→ Vomar" of "→ Picnic" stuur je een product voortaan naar de
+  andere winkel; de app onthoudt dat. De Vomar-lijst staat op
+  looproute door de winkel.
+- **Picnic-minimum €45**: de app telt de Picnic-lijst op. Onder
+  €45 waarschuwt hij met het tekort en stelt hij houdbare
+  aanvullingen voor (wasmiddel, wc-papier, koffie, ...), of je
+  kiest "Deze week alles bij Vomar". Boven €45 staat er een groen
+  vinkje. Zolang Dex de echte Picnic-prijzen nog niet heeft
+  opgehaald, rekent de app met richtprijzen en markeert het totaal
+  als schatting (±). Echte prijzen komen later automatisch via Dex
+  in de database (`picnicPrices` met prijs + controledatum). Er
+  staan geen inloggegevens in deze app of repo.
 - **Standaardproducten** met ritme en "bijna op"-knop, plus
   koelkast-voorraad die van de lijst af gaat.
 
