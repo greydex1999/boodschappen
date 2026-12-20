@@ -6,6 +6,17 @@ live samen delen.
 
 Live: https://greydex1999.github.io/boodschappen/
 
+## Versie 3 (20 december 2026)
+
+Vormgeving in de stijl van een moderne supermarkt-app (eigen
+implementatie): grote productkaarten met icoon, naam en prijs,
+"Opnieuw bestellen" bovenaan het Week-scherm (één tik = op de
+lijst), weekmenu als grote dagkaarten en onderin een mandje met
+het Picnic-totaal en de €45-voortgang altijd zichtbaar. Zodra Dex
+echte Picnic-prijzen en -foto's in `picnicPrices` zet
+(`{price, checkedAt, imageUrl}`), toont de kaart automatisch de
+echte foto en prijs in plaats van het icoon en de richtprijs.
+
 ## Zo werkt het
 
 - **Weekmenu**: elke dag koken, met jullie ritme (maandag Mitchel
