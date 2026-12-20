@@ -1,0 +1,7 @@
+const CACHE="boodschappen-v1";
+self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(["./","index.html","manifest.json","icon.svg"])).then(()=>self.skipWaiting()))});
+self.addEventListener("activate",e=>e.waitUntil(clients.claim()));
+self.addEventListener("fetch",e=>{
+  if(e.request.method!=="GET"||e.request.url.includes("gstatic.com")||e.request.url.includes("googleapis.com"))return;
+  e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(CACHE).then(cache=>cache.put(e.request,c));return r}).catch(()=>caches.match(e.request)));
+});

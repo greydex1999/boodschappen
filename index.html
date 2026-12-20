@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="nl"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Boodschappen"><meta name="theme-color" content="#123524">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon.svg"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>Boodschappen — Mitchel & Romy</title>
+<style>
+:root{--bg:#0e1a13;--card:#17261c;--card2:#1f3326;--line:#2b4634;--text:#f2f7f3;--muted:#a7bcae;--accent:#35b36b;--accent2:#ffb340;--danger:#e5534b;--vomar:#e23b3b;--picnic:#7c4dff}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:92px}
+main{max-width:760px;margin:0 auto;padding:20px 14px 30px}
+h1{font-size:28px;margin:0 0 4px}h2{font-size:20px;margin:0 0 10px}h3{margin:0 0 6px;font-size:17px}
+.sub{color:var(--muted);margin:0 0 16px}.small{font-size:13px;color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:13px}
+button{border:0;border-radius:12px;padding:12px 15px;font-weight:700;cursor:pointer;background:var(--accent);color:#fff;font-size:15px;width:100%}
+button.secondary{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+button.smallb{width:auto;padding:8px 11px;font-size:13px;border-radius:10px}
+button.ghost{background:transparent;color:var(--muted);width:auto;padding:6px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row .fix{flex:0 0 auto}
+input,select,textarea{width:100%;padding:11px;border-radius:10px;border:1px solid var(--line);background:#0f1f15;color:var(--text);font-size:15px;margin:4px 0 10px}
+label{font-size:13px;color:var(--muted);font-weight:600}
+.chip{display:inline-block;padding:3px 9px;border-radius:999px;background:var(--card2);border:1px solid var(--line);font-size:12px;margin:2px 3px 2px 0}
+.chip.warn{border-color:var(--accent2);color:var(--accent2)}
+.dayhead{display:flex;justify-content:space-between;align-items:baseline}
+.recipe{font-size:18px;font-weight:800;margin:6px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(14,26,19,.97);border-top:1px solid var(--line);display:flex;z-index:20;padding-bottom:env(safe-area-inset-bottom)}
+nav button{background:none;color:var(--muted);border-radius:0;padding:12px 2px;font-size:13px}
+nav button.on{color:var(--accent)}
+.item{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}.item .grow{flex:1}
+.item.done .grow{opacity:.45;text-decoration:line-through}
+.check{width:30px;height:30px;flex:0 0 30px;border-radius:9px;border:2px solid var(--line);background:transparent;color:#fff;font-size:16px;padding:0}
+.done .check{background:var(--accent);border-color:var(--accent)}
+.cat{font-weight:800;color:var(--accent2);margin:14px 0 2px;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.storehead{display:flex;justify-content:space-between;align-items:center}
+.badge{padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;color:#fff}
+.badge.vomar{background:var(--vomar)}.badge.picnic{background:var(--picnic)}
+.price{font-weight:700}.save{color:var(--accent);font-weight:700}
+.hidden{display:none!important}
+#dex{position:fixed;right:12px;bottom:86px;z-index:30;text-align:right}
+#dex img{width:64px;height:64px;border-radius:50%;border:2px solid var(--accent);background:#fff;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.5)}
+#dexBubble{display:none;max-width:240px;background:#fff;color:#123524;border-radius:14px;padding:10px 12px;font-size:14px;font-weight:600;margin-bottom:8px;text-align:left;box-shadow:0 4px 16px rgba(0,0,0,.4)}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+code{background:#0f1f15;padding:1px 5px;border-radius:5px;font-size:12px}
+pre{white-space:pre-wrap;background:#0f1f15;padding:10px;border-radius:10px;font-size:12px;overflow:auto}
+.seg{display:flex;gap:6px;margin:8px 0}.seg button{padding:8px 4px;font-size:13px;background:var(--card2);color:var(--muted);border:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+</style></head><body>
+<main>
+<h1>🛒 Boodschappen</h1>
+<p class="sub">Mitchel &amp; Romy · Vomar voor de koopjes, Picnic voor de rest · <span id="syncState">alleen op dit toestel</span></p>
+<div id="tab-menu"></div>
+<div id="tab-lijst" class="hidden"></div>
+<div id="tab-producten" class="hidden"></div>
+<div id="tab-meer" class="hidden"></div>
+<p class="tiny" style="text-align:center">Versie 1 · 20 december 2026</p>
+</main>
+<div id="dex"><div id="dexBubble"></div><img id="dexImg" alt="Dex" src="data:image/webp;base64,UklGRowUAABXRUJQVlA4IIAUAACwVQCdASoAAQABPlEokEYjoqGhIxVZ4HAKCWdu4XaxCDANT+pv5fzhsC2Zu1PLb6Q8/X+19XH973YnmK82L0c/2Tfbv656i/l3ezZ/b/+96U2qhS5OAn8Hwv/G/m/8F+W3LViR/IfuL+q/vvoz4a/IvUO/I/6T/nvzQ4RKzPoL91P+l4cWqP4E/53uB/yn+gf9L1R/5ni1/Zf+F7An8y/uP/t/xnsbfWfok+qP2l+Av+df23/uf4TtP/vF7H/7sjmxbG6Xup4YMi4Fq8wzdEbpvgn1cUaKnv/faGZvaHtQXu/uEc5CYQvQ1wMFs8kgs4kU51htIjZgz/hgzFFKiIjqL7Kw7Ke25cKjuHhKFXjNoX04+Cb5l4bdmJluq56iu8LuuEiMEOlR19ehfTj3j/X//YDNOpWHdggtPzIJaEkEbLvPmo3qz2SVw51JBZxIqUjll9rqA/z/aJo44NkTTBe87cbcVvcSsgKvo1jRRr7W2HqjToX0492VIOKNFTNqQETOBgQ0Q3xa04ZiWMGDG9oyiHx4PEn0xehfTgQO99Pl99PnQ428tyAj56dfx7EDkeXWzSXkYHWg+s6jO9yrFJBZxIqSOZ0vFrEKynFwSeA8USaehRsTktbqcrp0ZxkRTeeNt76kT1Fm+nAoBSnf6JAp0hFi9G4rNTwhI1ZfrBEQyJsR69vWK+ULiA/pW5jTmgpX1GiuEngzhS7CWPsLHEhc9eEsEAxURcjKx146OjvEAZqIOo/W087uizfTjseJz5hgU/Lhh1Ym3hKt5HfdbZLvC3NGdv4kWb6cGxg2olCXaCLioTKyHHCqaIkWb6ce62Z8YRSe+s8knNtHDWBkoI+CfU5K5hZTSaIbqBa/yDcCdBwlZoA/8Io+tC+nHwTbLA2hvSjKK2cl2AQ2hecPBOLuXWh0oIAAAP7/5xKcN4v6lvlZ4Hz9ZOpH7kVb077f8uM2ouxlmYwNn2GqA3qQTXfrEnIyfaVDv/B9/El6z8SuanWEOL+dznLN3uLlru4z8yuPmf8/f/dnxTlbIIiv/ZfFjiKbdvs1NY66ZyF71lRBSvIQri5rJVb2Vrynz/8HlO/yJad+OZdQ43MhO2hPTzgPpCDIbSpvkOvI2fk56F5OKq9dZUESsW8k9OdU4652/99dDpPzWfSMs8XqaCIicbiSuwqR4pS8eB4GxjGBSqZ3qjTf/P/n/xwIXr/H/9cQcc8b75Po3/oNJgZ4HlIg0Mv01CCZ//Ew+BFH+PMd7T8I6LS/kcT0bmrLvHXmpVvnFhstnIG7Dwcz9/HXQkJe8PUANLUxTAhGCXGwTY97+B1sfvfK5rJoeK5z8f7R0iYEHo/PJFZplGWD8JqGUUfgqw+eSAjpMveQPTqUwyW7KmRsqES8aOQlCZhWyhikbBlwHioAP7WsrRy8CBDxSaO0VyfEo+uyKLn8PdsMUTY+eSQEL5QUD4bEsz0QziCvCx6vSAITBLJnL6LIkC7GcCxYYFZbs3co58Wfpg9E3wcrCnzV5zMjFuSN4hSf9h8HA095ySos3rxP7JOV/tCB1xkW6u7ed8A2FcIKFGoAe2CEM6SVHrDaL5JYNusbnJw8F35b67gRipDkHBjR1St7JjTmL4FWdO5KBveVFhn2frI4ZS2D1hp8DJB5dFxdTOMIHnQ+34w7FJdc3K1rFBR/1fs73qSp3PUovbIvbSLPkyvz1YtUXnZlAo5xPZAo3Or1X9l0X461gcNlez2E20GxeCbRQTZb8nxJIaIqAGs+7VOXjvKOWgy2xHD5JKlXOOHMWEpXti+G5+UmKD7G2X4x0gDRGxZt5wd3QsG/K3JU1laOM1IFGV2olH0oPHZ9zxx3/GX10vbSkOR+KfyTeHLx0GxraS6ZdSbOVpjDfoL9bZgDqyoVuasX33CpAqn9F6JxFxrqPDOTZ6lOYyuR21nSmBA27nUlVU3SWPEtTG0cRX50fAt6zTXYu6drdKnk4awwIf/FtrYnLAGqSaFRfLIkqMBEcPvS2VFr4RfVRmhFLuYEM+OFz3BKD3HTuzLluvUfvbyTuQfuSjetSreZJIC/oPKJ3Hoohp/12dM28rrCtBmUw1sD0vgFeCrmLtmCVlvIte74QcGSG40amdFqXbzpcnOhBY4+s+Iu8lT7LpDpeKBffxzE+hfs9lck7mKuGqtVeUJ78uhP7LWUjl4wylfGgAu+vMMHfAQ2HD2H47g/eQooadaTxdzc9e0v2oCLX023Ejeo/bmNadZ35Pm81QBp8+6UeCd9uPLq1j0YOA5e25ouEfTgPEkxXKYG43/qZ53GtPnk5rMDS6R0mkdxr5kwPWt4yjeMEqJPwzLugELbraV2gDazk3R8Zc51Z6xc5g3BYdAmjyvjiDuEV8y5W8vBjuhOol6d0iixPsrFPH8j4TgPQj5siDcanwe19DRk/ppnwb//GDROQojRuNCq+1wi5lFeXf+65+GwpPnH3e3di32b+yVMZhxlJZNdPr3nicQXRYr9P2I/WK6nyidIXUzUEuqdXeiaoagptfpG8OMnmXXSuP5iUeudGOwPsFZUcDTlws8kEg0cZI0aJveaoBJnKucBKtqp4Eh66tCpIkamW8jrWSbofLhRU65FI07+7ilhW1V8qVS8Y7Ns77E8QpX7i36eiq/iFnPgWexeMT90/RF4bnUN9rH39VDZ8+DFG4D7Xm87Y9ZVYsBWdZ532rAGonJH6i7v/MqEdcv1L7BE4C68waHtv5p69gCSUAxTS7zXCu8hD0itFU/PTISMtzdt7E+m7Ej37IOLotm1s/aNxW8AJKwC93TyoX4pyREmf0jSovAtmh0JFfsu4ooFeJcpOfFMSoipIeSx8xkF/pWEtOccJRVlfyIW6QGClo1vZOReAXjEdT9GEs3zQtZztkRVWkXGZweILLKzDu/W01XJARuzsW3sFGw1WreFu1UgTlpJ6PV0UKDwVmWBz8vCgxu4AOG3cledKE8L6+Pz53R3zphfh49FbM0t9hlOVSYOJAbCRICDBc1p91F/3ut0iUjul1M1kkma3WX8/sg7zEEpRLY872+aXPACVBrTzmvTvog2rPTZFJ66+fEDNC9Kcki1r4SqgGdXItSjGYhFT69AZ/3h0S1rglq0HOfuE5nfRoeRjeojgORnYV4BeFry8cCd2DWuKvjZblazJz0DVC+YHozF5AMausxe4zgZzpCM2auXVeJQd89nYD7TUIfx/nF6UxDcID/GBNmE8bNHmHY7Wht4Sm2deljCFUGvsZ/32EaGq7A8tG/NwAg80zCh7LP+9K9f0L4CdqRGHRzVliBLBGrtDqpDstqG9YzzL6+XpaHNzvuMpvXLgHn7qLs0YuI9L9KWV8Z42HKcY7POhUGOoCgJDqKxDa+XEEFSMZW1QgP5egVvlTvc5h3t4tADONAV6pRrvyOcSYtpy0RkszEKtmU8S1jHUVn2DWwjBTkQsPu1zRw/E5InGbb7j/hqGZxTy6ZCrtCy8cwUZzHUBTZKXt0WMtj+ehY23KP950UCCoR5O0181rlaCEmVpFjr0GlZs64G9Wtes0ff+E2SRomzQbVYRASgjPvllI8b9PDCHnr4LrTbIjRogZkQDcz8fZwwHcEky+ZRBrxShSis0CQPuQHDnqFfmWH8GU4cchsGb7TW5CRYLfPSecAq6L6qSz8PgjkZIMLmhi63IOrSv0e1/K8SqhzXE5maH8yCZUZ93uI1ECprIUccDCnM4zOxy3I6WNf4JBqZa/EKlZy51OGMfU7EQK43EnD3uyQimp91q/bba43ZMpjYm7j+u1IngckyoENQUtWH8Y1xOew1PrEfQiuZkckLTjtTtJp2E9tK3W9HcfWKX+QkEOhkryNORxfKoCMGS265YcylBU7PVYlgWZ3F2BiT4//5ni/KheIgz/rGAXyMwsSJezDJBGfKags7L1Xt2G9e0DFWRJx2vWUcKUrHLZefVVkoKnH1hNiZYe0j77WUCvQrlHed8XsXS9GR+6LoOfXvAs5R3nzKj4l+i3N8rDr+wsaFz7pkoHL6GPCAOUb1vn3IqhiGxqQFdH4fs2MNApMq9a9Yinw3zmXEv6PxQOM/k08h/tKflHYiFsN8VJycKwQUyuMOqLVh2BSCrFUPTAi2cupaXLDTEn4MujVYoLACGv0vEDjrtarN6j7k7t1sjkpLODDp9AX2HrlpM7Ng6H/UzvpEG2wMo1nU9Qld/XmjC4ABmqq1S18sTRlA31S/hLDe5n0I3/lmWtRRE3BHTOj2VinrvOEyea83Rpm6zZJMxWwP+Bu5miMr5DxiPqYuqBAYLuwqGYfWr7T4vPPVWg2dCzCazKwkoT3V2cruGS7SsHJktQ7G2smZw0waY/m+x4pRhYYH+z+zsuNYRXwtvcU6zzdr5SIWp2yE7bna4NRQeIlF6JWjGC+twzRSRZv4hpebjQZ6gXgqgg+ofctKCXabK6eCZSGFMWm0XdMOduwjYerKG1ppWKvYC+Hod3v1p206PcR0zNIuf4/vHeRjDjubq/CH+JXzDm1W14Noh19f/lB3RG73Lof8M4pY336FvgKvvt6n5pyJEfSPPFDQ/FShfS7mfIHI3JlYYOLtIDfPzezDN4Er09WINdi1pwivzkdchF3rlmH0jGsJNJoLtzsTQRpGQ31yQheEvD6wg/PqNAuiU5NVIYyQXTy1IZy6idNzHPjVG91U+5BgNJTUjloiYw8ME3cSyO8TUB8TAuDo+qrTv3OFs40JNk08FIEYkPU/x/P9whvaDw8nFsuTUa9/YetojnsT1JLxNEqNfxkr45751OCwRfxzILj6/NQF8c8YxLV3H9zkmiZwVGxdvQadtGXvr1xvjzrAOz0dWjHks+gBTEW+QxwR5F2znHnQ1Fj+sH4H+chxWuPiaJVusadjh2wk8v7Nm2BhTCbKRKFlqT8k74k/k1Ti0/RYVZ/uFfSz2EuoB6Scb+1XL6viE2N8/BBOQw4cYem7fYAb5xIRx3jZCBkuEG/HcYZ3f9/2AtZCrhbjaW76paswoWn7T8gmu9RQDQZYRmVTlWJJUPyF+h0a3ipLhgIeZmyQ92MNOIkfZtHW/h2QL1T/a8JjYTAqsxp62kwb5RfnBJSU2BZoWiKsaFci8H3EjRfGKecECsWJSIfdiDJSAZ8m9NbqsLHt7TWjwIEYBxepcgjhExQ2JEfGFHgoSmxvZqz/G+khoGlIjM3C4yEfQ6G27PoVL1ERNMcvck91Ut9xUvNS12YIWylOIo5nKNHSYLlpqGQlCIlxkGQUucce/jINt1ngUqOL2Kq7E2YQAitFRVYb2swjlQ+SKch+/SXbR1IIj8GheYyqFVxDTjtaW+lKh7nXfN+bHofnrTrjAs+iX4Lnt4szVTXpu+nr3WLjif0sBKuOi8hWskMhW7cyWJeI9U/KPakrBYjc2mzK7IlpeoyH07bIkw1Q2xHpT/nBjTkltCkU8E4ZvspnoKUeIh/dws0wlrMcY13k46AxS/heTYzYpaiIFa50HcTqEWsqda3t4ZFJ4CrcHL/wtDh2Pm48v4BgfjO597oh5zhMxVkP8XD/7Pr6Si51WNXWAwoTIatC7NYsPb7Tl8VBFOcMAcAN2+rE4nPmmSa27kwGU6Gh30GkOw3nrF3R9kUmisPdVV59Ns1Ve0+wn75eRI3qTuF8mrU54UkAf1TqYsHlnZPEK8Wj+C7zFD6gXLg3oGEfN2vfPf2SMUpIHUQc+RfZ8BegTtbgrvFSXD9qtwp2A3PeEaOjfEDHzj7poa+hvGsW8eEHVtU8BRwsbZEoecwfYIi8veUuWq80/fwtWsgoi9+ROlK8Ja66odnWXXcOD8mDDwn/rQ3PYTre7guZ8u+REuJA8G4X2BE5QMJvOZunyS4mJ++rBPzkmmZC3KrndjREm/bRgpuh3mXSH5dRsQkSfjG32Mzt5FY+UOdwY8TfxzzrbWxvoi0ahjBnwAwxrzEmUMU5AKEc4oe/O/wg4X5uz25OSGvVxYHhJgOsdR6Gi8cyceBNwuU7HSJG+UZQhMWurL/mVJrvr/rffhtYr5i/rjiybtpKeBc9kdC5qxJgfgoWJH3seOKrvE7TAQDZTVYnvHAbo8oZjiFOGj7ldYKEcIGFNfU8MUTlJfH8m2tVq1qiypWSUCOk3+AOEgFJZ1kGbjtnHGSTQngOoUj74nwmyUuOWulUgbkUVJYUHnLh+VSvp/Q0tywnY4JbJ+o7Fuh5xAbXZNu1P6Y7Etibm3TyeSrrVYPJLSHcfASPEO+8tiSiN6VerL72FIImossmRAgARl5ZZUEF0Q0lvhIOzYCBsFClpiUI2gS4aIDKymldBR5wcnQxVHYo/QRd7ue06uRe10JbWQmPfdaPvQmoLmegDYKCoKrZWinis8jLAO+awmJMEAP0vrkZ9f3tkoKGcUkEm0DKuNC0chndTQtLNyteFftOO8OxeODcxJ538wgp50af6eHj+7X7ewxfDMYkgGJUaHEwTRUvs2bDF8i61RnlEImsdbF9sy3LYTWCpL6Y6lfy+mtESuVn9BBF+8wpt17CNn2dpXbaLUrE2vZ+QE10zNpmXYiulswNrVFG68j1PqD3sUX/8aU40vFU7TSnC1oWBZI4aPBb95ERFi0fRn7GX+FXm0/mZvfneM8pEZthqnOKUX7sRrVLlHZmUs9mvUMtEniGvhAAxkAPTDbEu7o8+a5KcpkTTsPqyYmOCMOviVvVwfLYlHi5UwfujfZLXGGgGfDcFjZjqhzlVwpAGP3nFfDyRZ2NpidSUfWBrJrgYYyf/yBseoF8bl7tXaKRseuD/QQjrt8baJwG+lEaAV3HyLaVqKHGXb893dzCEuseSUyhP1r4ZiWLUw/hwONKdRqOJVLQQN7+IfRorMPMwcEKBjXQ8r0IAo8VmaR8hn+B33RglC2H2pNkUEwPSCllbpvE0HNtUGFGm45fB0nRmFAET1T2lRHqI/H6LaF8/2Mxbrq03ZrF2j0bfJKbBps/H1cUwfjUK8AfAKr1WGWTqdNIky+DXlktIAAA"></div>
+<nav>
+<button data-tab="menu" class="on">🍽️ Weekmenu</button>
+<button data-tab="lijst">🧾 Lijst</button>
+<button data-tab="producten">💶 Prijzen</button>
+<button data-tab="meer">⚙️ Meer</button>
+</nav>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=s=>String(s||"").toLowerCase().trim();
+const eur=n=>n==null||n===""||isNaN(n)?"—":"€"+Number(n).toFixed(2).replace(".",",");
+const DAYS=["Maandag","Dinsdag","Woensdag","Donderdag","Vrijdag","Zaterdag","Zondag"];
+const CATS=["Groente & fruit","Brood","Vleeswaren & vlees","Zuivel","Houdbaar","Diepvries","Non-food"];
+const VOMAR_WORDS=["kipfilet","kaas","salami","brood","melk","optimel","spinazie","paprika","ui","tomaat","komkommer","sla","wortel","aardappel","krieltjes","groente","fruit","gehakt","gyros","tempe","tempé"];
+function defaultStore(name,cat){
+  const n=norm(name);
+  if(VOMAR_WORDS.some(w=>n.includes(w)))return"vomar";
+  if(["Groente & fruit","Brood","Vleeswaren & vlees","Zuivel"].includes(cat))return"vomar";
+  return"picnic";
+}
+let uid=()=>Math.random().toString(36).slice(2,9);
+function ing(name,qty,unit,cat){return{name,qty,unit,cat}}
+const DEFAULT_RECIPES=[
+ {id:"crispy-tempe",name:"Crispy rice met tempé",time:20,dishes:1,tags:["eenpan"],ingredients:[ing("Crispy rice pakket",1,"pak","Houdbaar"),ing("Tempé",1,"blok","Vleeswaren & vlees"),ing("Spinazie",0.5,"zak","Groente & fruit"),ing("Paprika",1,"stuk","Groente & fruit")]},
+ {id:"crispy-gehakt",name:"Crispy rice met gehakt",time:20,dishes:1,tags:["eenpan"],ingredients:[ing("Crispy rice pakket",1,"pak","Houdbaar"),ing("Gehakt",300,"g","Vleeswaren & vlees"),ing("Spinazie",0.5,"zak","Groente & fruit"),ing("Ui",1,"stuk","Groente & fruit")]},
+ {id:"avg-krieltjes",name:"AVG met krieltjes (oven)",time:10,dishes:1,tags:["oven","weinig werk"],ingredients:[ing("Krieltjes",1,"zak","Groente & fruit"),ing("Kipfilet",300,"g","Vleeswaren & vlees"),ing("Sperziebonen",0.5,"zak","Groente & fruit")]},
+ {id:"avg-aardappel",name:"AVG aardappelvariatie",time:25,dishes:2,tags:["klassiek"],ingredients:[ing("Aardappels",600,"g","Groente & fruit"),ing("Gehakt",300,"g","Vleeswaren & vlees"),ing("Wortels",0.5,"zak","Groente & fruit")]},
+ {id:"wraps-kip",name:"Wraps met kip",time:15,dishes:1,tags:["wraps"],ingredients:[ing("Wraps",1,"pak","Brood"),ing("Kipfilet",300,"g","Vleeswaren & vlees"),ing("Spinazie",0.5,"zak","Groente & fruit"),ing("Paprika",1,"stuk","Groente & fruit"),ing("Kaas",1,"pak","Zuivel")]},
+ {id:"wraps-gehakt",name:"Wraps met gehakt",time:20,dishes:1,tags:["wraps"],ingredients:[ing("Wraps",1,"pak","Brood"),ing("Gehakt",300,"g","Vleeswaren & vlees"),ing("Sla",0.5,"zak","Groente & fruit"),ing("Tomaat",2,"stuk","Groente & fruit")]},
+ {id:"bami",name:"Bami",time:20,dishes:1,tags:["eenpan"],ingredients:[ing("Bami pakket",1,"pak","Houdbaar"),ing("Kipfilet",300,"g","Vleeswaren & vlees"),ing("Bamigroente",0.5,"zak","Groente & fruit"),ing("Ei",2,"stuk","Zuivel")]},
+ {id:"grieks-potje",name:"Grieks potje",time:25,dishes:1,tags:["oven","eenpan"],ingredients:[ing("Gyros",300,"g","Vleeswaren & vlees"),ing("Aardappels",600,"g","Groente & fruit"),ing("Paprika",1,"stuk","Groente & fruit"),ing("Tzatziki",1,"bakje","Zuivel")]},
+ {id:"broodje-gyros",name:"Broodje gyros",time:15,dishes:1,tags:["snel"],ingredients:[ing("Broodjes",1,"pak","Brood"),ing("Gyros",300,"g","Vleeswaren & vlees"),ing("Sla",0.5,"zak","Groente & fruit"),ing("Tzatziki",1,"bakje","Zuivel")]},
+ {id:"restjes",name:"Restjesdag — opmaken wat er ligt",time:15,dishes:1,tags:["restjes"],ingredients:[]}
+];
+const DEFAULT_STANDARDS=[
+ {id:uid(),name:"Brood",qty:1,unit:"stuk",cat:"Brood",weeks:1,last:null,almost:false},
+ {id:uid(),name:"Melk",qty:1,unit:"pak",cat:"Zuivel",weeks:1,last:null,almost:false},
+ {id:uid(),name:"Optimel",qty:1,unit:"pak",cat:"Zuivel",weeks:1,last:null,almost:false},
+ {id:uid(),name:"Kaas",qty:1,unit:"pak",cat:"Zuivel",weeks:1,last:null,almost:false},
+ {id:uid(),name:"Salami",qty:1,unit:"pak",cat:"Vleeswaren & vlees",weeks:1,last:null,almost:false},
+ {id:uid(),name:"Kipfilet (broodbeleg)",qty:1,unit:"pak",cat:"Vleeswaren & vlees",weeks:1,last:null,almost:false},
+ {id:uid(),name:"Wc-papier",qty:1,unit:"pak",cat:"Non-food",weeks:4,last:null,almost:false},
+ {id:uid(),name:"Wasmiddel",qty:1,unit:"fles",cat:"Non-food",weeks:6,last:null,almost:false}
+];
+function defaultWeek(){return DAYS.map((d,i)=>({
+  recipeId:[ "crispy-gehakt","wraps-kip","avg-krieltjes","bami","grieks-potje","broodje-gyros","crispy-tempe"][i],
+  mode:i===0?"alleen":"samen", maxTime:[30,20,10,20,45,20,20][i], persons:i===0?1:2, xxl:i===0
+}))}
+function defaultState(){return{v:1,recipes:structuredClone(DEFAULT_RECIPES),week:defaultWeek(),
+ standards:structuredClone(DEFAULT_STANDARDS),products:{},fridge:[],manual:[],checked:{},
+ catOrder:[...CATS],updatedAt:0}}
+let S;
+try{S=JSON.parse(localStorage.getItem("boodschappen-v1"))||defaultState()}catch(e){S=defaultState()}
+if(!S.recipes)S=defaultState();
+let saveTimer=null, applyingRemote=false;
+function save(){S.updatedAt=Date.now();localStorage.setItem("boodschappen-v1",JSON.stringify(S));
+  if(window.__fbSave&&!applyingRemote){clearTimeout(saveTimer);saveTimer=setTimeout(()=>window.__fbSave(S),600)}}
+function recipe(id){return S.recipes.find(r=>r.id===id)||S.recipes[0]}
+function prodInfo(name,cat){const k=norm(name);if(!S.products[k])S.products[k]={name,cat:cat||"Houdbaar",store:defaultStore(name,cat),vomar:null,picnic:null,picnicCheckedAt:null};return S.products[k]}
+function storeFor(name,cat){const p=prodInfo(name,cat);
+  if(p.vomar!=null&&p.picnic!=null){if(p.vomar<p.picnic)return"vomar";if(p.picnic<p.vomar)return"picnic"}
+  return p.store||defaultStore(name,cat)}
+// ---- Weekmenu ----
+function vegOf(r){return r.ingredients.filter(i=>i.cat==="Groente & fruit"&&i.unit==="zak").map(i=>norm(i.name))}
+function suggestWeek(){
+  let leftover=[],used={},prev=null;
+  S.week.forEach((d,i)=>{
+    if(d.mode==="niet-thuis")return;
+    if(d.mode==="restjes"){d.recipeId="restjes";return}
+    let pool=S.recipes.filter(r=>r.id!=="restjes"&&r.time<=d.maxTime);
+    if(!pool.length)pool=S.recipes.filter(r=>r.id!=="restjes");
+    pool.sort((a,b)=>{
+      const score=r=>(vegOf(r).some(v=>leftover.includes(v))?8:0)-r.dishes*2-(r.time>d.maxTime?20:0)-(r.id===prev?25:0)-(used[r.id]||0)*7+Math.random()*4;
+      return score(b)-score(a)});
+    d.recipeId=pool[0].id;prev=pool[0].id;used[pool[0].id]=(used[pool[0].id]||0)+1;
+    leftover=vegOf(pool[0]);
+  });
+  save();render();dexSay("menu");
+}
+function swapRecipe(i){
+  const d=S.week[i];let pool=S.recipes.filter(r=>r.id!=="restjes"&&r.id!==d.recipeId&&r.time<=Math.max(d.maxTime,10));
+  if(!pool.length)pool=S.recipes.filter(r=>r.id!==d.recipeId);
+  pool.sort((a,b)=>a.dishes-b.dishes||Math.random()-.5);
+  d.recipeId=pool[0].id;save();render();
+}
+function renderMenu(){
+  const el=$("#tab-menu");
+  el.innerHTML=`<div class="card"><h2>Weekmenu</h2>
+  <p class="small">Maandag Mitchel alleen (makkelijk of XXL voor dinsdag), dinsdag max 20 min, woensdag 10 min of weinig werk, donderdag kies je per week, vrijdag normaal, weekend max 20 min. De app verdeelt groentezakken over twee dagen en houdt de afwas laag (geen vaatwasser!).</p>
+  <button onclick="suggestWeek()">✨ Stel een weekmenu voor</button></div>`+
+  S.week.map((d,i)=>{const r=recipe(d.recipeId);const off=d.mode==="niet-thuis";
+    return`<div class="card"><div class="dayhead"><h3>${DAYS[i]}</h3><span class="chip">max ${d.maxTime} min</span></div>
+    <div class="seg">${[["samen","Samen"],["alleen","Mitchel alleen"],["restjes","Restjesdag"],["niet-thuis","Niet thuis"]].map(([m,l])=>`<button class="${d.mode===m?"on":""}" onclick="setMode(${i},'${m}')">${l}</button>`).join("")}</div>
+    ${off?`<p class="small">🍽️ Niet thuis eten — niks op de lijst voor deze dag.</p>`:
+    `<div class="recipe">${esc(r.name)}</div>
+     <span class="chip">⏱️ ${r.time} min</span><span class="chip">${"🍳".repeat(r.dishes)} afwas ${["weinig","gemiddeld","veel"][r.dishes-1]||""}</span>
+     ${d.xxl?'<span class="chip warn">XXL: extra koken voor morgen</span>':""}
+     ${r.ingredients.length?`<p class="small">${r.ingredients.map(x=>esc(x.name)).join(" · ")}</p>`:`<p class="small">Kook met wat er nog in de koelkast ligt. Vul dat in bij Meer → Koelkast.</p>`}
+     <div class="row"><button class="secondary" onclick="swapRecipe(${i})">🔀 Ander gerecht</button>
+     <select class="fix" style="width:118px" onchange="setPersons(${i},this.value)">
+       ${[1,2,4].map(p=>`<option value="${p}" ${d.persons===p?"selected":""}>${p} pers.</option>`).join("")}</select></div>`}
+    <div class="row" style="margin-top:8px"><label class="fix">Max tijd</label>
+      <select onchange="setMaxTime(${i},this.value)">${[10,15,20,30,45,60].map(t=>`<option ${d.maxTime===t?"selected":""}>${t}</option>`).join("")}</select>
+      <label class="fix"><input type="checkbox" style="width:auto" ${d.xxl?"checked":""} onchange="setXXL(${i},this.checked)"> XXL</label></div>
+    </div>`}).join("")+
+  `<div class="card"><h2>Eigen gerecht toevoegen</h2>
+   <label>Naam</label><input id="nr-name" placeholder="Bijv. Pasta pesto">
+   <div class="row"><div><label>Tijd (min)</label><input id="nr-time" type="number" value="20"></div>
+   <div><label>Afwas (1 weinig – 3 veel)</label><select id="nr-dishes"><option>1</option><option>2</option><option>3</option></select></div></div>
+   <label>Ingrediënten, één per regel: naam, aantal, eenheid, categorie</label>
+   <textarea id="nr-ing" rows="4" placeholder="Pasta, 1, pak, Houdbaar&#10;Spinazie, 0.5, zak, Groente & fruit"></textarea>
+   <p class="tiny">Categorieën: ${CATS.join(", ")}</p>
+   <button onclick="addRecipe()">Gerecht opslaan</button></div>`;
+}
+function setMode(i,m){S.week[i].mode=m;if(m==="restjes"){S.week[i].recipeId="restjes";dexSay("restjes")}if(m==="alleen")S.week[i].persons=1;if(m==="samen"&&S.week[i].persons===1)S.week[i].persons=2;save();render()}
+function setPersons(i,v){S.week[i].persons=+v;save();render()}
+function setMaxTime(i,v){S.week[i].maxTime=+v;save();render()}
+function setXXL(i,v){S.week[i].xxl=v;save();render()}
+function addRecipe(){
+  const name=$("#nr-name").value.trim();if(!name)return alert("Geef het gerecht een naam.");
+  const ings=$("#nr-ing").value.split("\n").map(l=>l.trim()).filter(Boolean).map(l=>{
+    const p=l.split(",").map(x=>x.trim());return ing(p[0],parseFloat(p[1])||1,p[2]||"stuk",CATS.includes(p[3])?p[3]:"Houdbaar")});
+  S.recipes.push({id:uid(),name,time:+$("#nr-time").value||20,dishes:+$("#nr-dishes").value,tags:[],ingredients:ings});
+  save();render();alert("Gerecht toegevoegd: "+name);
+}
+// ---- Boodschappenlijst ----
+function buildList(){
+  const map={};
+  const add=(name,qty,unit,cat,why)=>{const k=norm(name)+"|"+unit;
+    if(!map[k])map[k]={name,qty:0,unit,cat,why:[]};map[k].qty+=qty;if(why)map[k].why.push(why)};
+  S.week.forEach((d,i)=>{if(d.mode==="niet-thuis"||d.mode==="restjes")return;
+    const r=recipe(d.recipeId),scale=(d.persons/2)*(d.xxl?1.5:1);
+    r.ingredients.forEach(x=>add(x.name,Math.round(x.qty*scale*100)/100,x.unit,x.cat,DAYS[i].slice(0,2)))});
+  const now=Date.now();
+  S.standards.forEach(s=>{const due=s.almost||!s.last||(now-s.last)>s.weeks*7*864e5;
+    if(due)add(s.name,s.qty,s.unit,s.cat,s.almost?"bijna op":"standaard")});
+  S.manual.forEach(m=>add(m.name,m.qty,m.unit,m.cat,"extra"));
+  // koelkast eraf halen
+  S.fridge.forEach(f=>{Object.values(map).forEach(it=>{
+    if(norm(it.name)===norm(f.name)&&it.unit===f.unit)it.qty=Math.max(0,it.qty-f.qty)})});
+  return Object.values(map).filter(it=>it.qty>0).map(it=>{
+    const p=prodInfo(it.name,it.cat);it.store=storeFor(it.name,it.cat);
+    it.price=it.store==="vomar"?p.vomar:p.picnic;
+    it.other=it.store==="vomar"?p.picnic:p.vomar;
+    it.saving=(p.vomar!=null&&p.picnic!=null)?Math.abs(p.vomar-p.picnic)*it.qty:0;
+    it.picnicCheckedAt=p.picnicCheckedAt;return it});
+}
+function fmtQty(q){return (Math.round(q*100)/100).toString().replace(".",",")}
+function listHTML(store,items){
+  const mine=items.filter(i=>i.store===store);
+  const order=S.catOrder;
+  mine.sort((a,b)=>order.indexOf(a.cat)-order.indexOf(b.cat)||a.name.localeCompare(b.name));
+  const total=mine.reduce((s,i)=>s+(i.price!=null?i.price*i.qty:0),0);
+  const unknown=mine.filter(i=>i.price==null).length;
+  let h=`<div class="card"><div class="storehead"><span class="badge ${store}">${store==="vomar"?"🏪 Vomar — looproute":"🚚 Picnic — bestellen"}</span>
+    <span class="price">${eur(total)}${unknown?` <span class="tiny">+ ${unknown} zonder prijs</span>`:""}</span></div>`;
+  if(store==="vomar")h+=`<p class="tiny">Gesorteerd op looproute door de winkel, vink af terwijl je loopt. Klopt de volgorde niet? Pas hem aan bij Meer.</p>`;
+  if(store==="picnic")h+=`<p class="tiny">Zet deze producten in je Picnic-mandje. Dex kan het mandje later voor je vullen na jouw akkoord; bestellen doe je altijd zelf.</p>`;
+  if(!mine.length)h+=`<p class="small">Niks nodig hier. 🎉</p>`;
+  let lastCat="";
+  mine.forEach(it=>{if(it.cat!==lastCat){h+=`<div class="cat">${esc(it.cat)}</div>`;lastCat=it.cat}
+    const key=store+"|"+norm(it.name)+"|"+it.unit,done=!!S.checked[key];
+    h+=`<div class="item ${done?"done":""}"><button class="check" onclick="toggleCheck('${esc(key)}')">${done?"✓":""}</button>
+    <div class="grow"><b>${esc(it.name)}</b> <span class="small">${fmtQty(it.qty)} ${esc(it.unit)}</span><br>
+    <span class="tiny">${esc(it.why.join(", "))}${it.price!=null?" · "+eur(it.price)+" p/st":" · prijs onbekend"}${it.saving>0?' · <span class="save">bespaart '+eur(it.saving)+"</span>":""}${store==="picnic"&&it.picnicCheckedAt?" · prijs gecontroleerd "+esc(it.picnicCheckedAt):""}</span></div></div>`});
+  return h+"</div>";
+}
+function renderList(){
+  const items=buildList();
+  const saving=items.reduce((s,i)=>s+i.saving,0);
+  $("#tab-lijst").innerHTML=`<div class="card"><h2>Boodschappenlijst</h2>
+   <p class="small">Automatisch gesplitst op prijs: goedkoopste winkel wint. Vomar-standaard: kipfilet, kaas, salami, brood, groente, melk en Optimel. De rest gaat standaard naar Picnic.</p>
+   ${saving>0?`<p class="save">💰 Geschatte besparing door slim te splitsen: ${eur(saving)}</p>`:`<p class="tiny">Vul prijzen in bij 💶 Prijzen, dan zie je hier je besparing.</p>`}
+   <div class="row"><button class="secondary" onclick="copyList()">📋 Kopieer lijst (WhatsApp)</button>
+   <button class="secondary" onclick="clearChecks()">↺ Vinkjes wissen</button></div></div>
+   <div class="card"><h3>Extra product toevoegen</h3>
+   <div class="row"><input id="m-name" placeholder="Product"><input id="m-qty" type="number" value="1" style="max-width:70px">
+   <select id="m-cat" style="max-width:150px">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div>
+   <button onclick="addManual()">Toevoegen aan lijst</button></div>`
+   +listHTML("vomar",items)+listHTML("picnic",items);
+}
+function toggleCheck(key){S.checked[key]=!S.checked[key];save();renderList();
+  const items=buildList();if(items.length&&items.every(i=>S.checked[i.store+"|"+norm(i.name)+"|"+i.unit]))dexSay("klaar")}
+function clearChecks(){S.checked={};save();renderList()}
+function addManual(){const n=$("#m-name").value.trim();if(!n)return;
+  S.manual.push({name:n,qty:+$("#m-qty").value||1,unit:"stuk",cat:$("#m-cat").value});save();render();dexSay("lijst")}
+function copyList(){
+  const items=buildList();let t="🛒 Boodschappen Mitchel & Romy\n";
+  ["vomar","picnic"].forEach(st=>{t+="\n"+(st==="vomar"?"🏪 VOMAR":"🚚 PICNIC")+"\n";
+    items.filter(i=>i.store===st).forEach(i=>t+=`- ${i.name} (${fmtQty(i.qty)} ${i.unit})\n`)});
+  navigator.clipboard?.writeText(t).then(()=>alert("Lijst gekopieerd. Plak hem in WhatsApp."),()=>prompt("Kopieer de lijst:",t));
+}
+// ---- Prijzen ----
+function allProductNames(){
+  const set={};
+  S.recipes.forEach(r=>r.ingredients.forEach(i=>set[norm(i.name)]={name:i.name,cat:i.cat}));
+  S.standards.forEach(s=>set[norm(s.name)]={name:s.name,cat:s.cat});
+  S.manual.forEach(m=>set[norm(m.name)]={name:m.name,cat:m.cat});
+  Object.values(S.products).forEach(p=>set[norm(p.name)]={name:p.name,cat:p.cat});
+  return Object.values(set).sort((a,b)=>a.name.localeCompare(b.name));
+}
+function renderProducts(){
+  const rows=allProductNames().map(({name,cat})=>{const p=prodInfo(name,cat),st=storeFor(name,cat);
+    return`<div class="card"><div class="storehead"><b>${esc(name)}</b><span class="badge ${st}">${st==="vomar"?"Vomar":"Picnic"}</span></div>
+    <p class="tiny">${esc(cat)} · standaardwinkel: ${p.store==="vomar"?"Vomar":"Picnic"}${p.picnicCheckedAt?" · Picnic-prijs gecontroleerd op "+esc(p.picnicCheckedAt):" · Picnic-prijs nog niet automatisch gecontroleerd"}</p>
+    <div class="row"><div><label>Vomar-prijs (€)</label><input type="number" step="0.01" min="0" value="${p.vomar??""}" placeholder="bijv. 2,49" onchange="setPrice('${esc(norm(name))}','vomar',this.value)"></div>
+    <div><label>Picnic-prijs (€)</label><input type="number" step="0.01" min="0" value="${p.picnic??""}" placeholder="Dex vult dit" onchange="setPrice('${esc(norm(name))}','picnic',this.value)"></div>
+    <div><label>Standaard</label><select onchange="setStore('${esc(norm(name))}',this.value)">
+      <option value="vomar" ${p.store==="vomar"?"selected":""}>Vomar</option>
+      <option value="picnic" ${p.store==="picnic"?"selected":""}>Picnic</option></select></div></div></div>`}).join("");
+  $("#tab-producten").innerHTML=`<div class="card"><h2>Prijzen per product</h2>
+  <p class="small">Vul de Vomar-prijs in als je hem in de winkel ziet. De Picnic-prijzen haalt Dex later automatisch op en zet ze hier neer, met de datum erbij. De app kiest daarna vanzelf de goedkoopste winkel; bij gelijke of onbekende prijs geldt de standaardwinkel.</p></div>`+rows;
+}
+function setPrice(k,which,v){const p=S.products[k];if(!p)return;
+  p[which]=v===""?null:parseFloat(String(v).replace(",","."));
+  if(which==="picnic")p.picnicCheckedAt=new Date().toISOString().slice(0,10);
+  save();render()}
+function setStore(k,v){if(S.products[k])S.products[k].store=v;save();render()}
+// ---- Meer: standaard, koelkast, instellingen ----
+function renderMore(){
+  const fb=JSON.parse(localStorage.getItem("boodschappen-firebase")||"null");
+  $("#tab-meer").innerHTML=`
+  <div class="card"><h2>Standaardproducten</h2>
+  <p class="small">Komen automatisch op de lijst als het ritme dat zegt, of tik op "bijna op".</p>
+  ${S.standards.map((s,i)=>`<div class="item"><div class="grow"><b>${esc(s.name)}</b> <span class="small">${s.qty} ${esc(s.unit)} · elke ${s.weeks} week${s.weeks>1?"en":""}${s.almost?' · <span class="save">bijna op</span>':""}</span></div>
+    <button class="smallb ${s.almost?"":"secondary"}" onclick="toggleAlmost(${i})">Bijna op</button>
+    <button class="smallb secondary" onclick="markBought(${i})">Gekocht</button>
+    <button class="ghost" onclick="delStandard(${i})">✕</button></div>`).join("")}
+  <h3 style="margin-top:14px">Standaardproduct toevoegen</h3>
+  <div class="row"><input id="s-name" placeholder="Product"><select id="s-weeks" style="max-width:130px">
+    ${[1,2,3,4,6,8].map(w=>`<option value="${w}">elke ${w} wk</option>`).join("")}</select>
+    <select id="s-cat" style="max-width:150px">${CATS.map(c=>`<option>${c}</option>`).join("")}</select></div>
+  <button onclick="addStandard()">Toevoegen</button></div>
+
+  <div class="card"><h2>Koelkast / voorraad</h2>
+  <p class="small">Wat er nog ligt, haalt de app van de lijst af. Handig tegen weggooien: halve zak spinazie over? Dan stelt het menu morgen een gerecht voor dat hem opmaakt.</p>
+  ${S.fridge.map((f,i)=>`<div class="item"><div class="grow"><b>${esc(f.name)}</b> <span class="small">${fmtQty(f.qty)} ${esc(f.unit)}</span></div>
+    <button class="ghost" onclick="delFridge(${i})">✕</button></div>`).join("")||'<p class="small">Nog niks ingevuld.</p>'}
+  <div class="row"><input id="f-name" placeholder="Bijv. Spinazie"><input id="f-qty" type="number" step="0.5" value="0.5" style="max-width:80px">
+  <select id="f-unit" style="max-width:100px"><option>zak</option><option>stuk</option><option>pak</option><option>g</option></select></div>
+  <button class="secondary" onclick="addFridge()">In koelkast zetten</button></div>
+
+  <div class="card"><h2>Vomar-looproute</h2>
+  <p class="small">Volgorde waarin de categorieën op je Vomar-lijst staan. Schuif omhoog wat je eerder in de winkel tegenkomt.</p>
+  ${S.catOrder.map((c,i)=>`<div class="item"><div class="grow">${i+1}. ${esc(c)}</div>
+    <button class="smallb secondary" onclick="moveCat(${i},-1)">↑</button>
+    <button class="smallb secondary" onclick="moveCat(${i},1)">↓</button></div>`).join("")}</div>
+
+  <div class="card"><h2>Live samen delen met Romy</h2>
+  ${fb?`<p class="small">✅ Gedeelde database gekoppeld (huishouden: <code>${esc(fb.household)}</code>). Jij en Romy zien dezelfde lijst en vinken live af.</p>
+       <button class="secondary" onclick="disconnectFirebase()">Koppeling verbreken op dit toestel</button>`
+  :`<p class="small">Nu werkt de app alleen op dit toestel. Koppel een gratis Firebase-database en jullie delen alles live. Eenmalig ±10 minuten werk:</p>
+  <ol class="small">
+    <li>Ga naar <b>console.firebase.google.com</b> en log in met je Google-account.</li>
+    <li>Klik <b>Project toevoegen</b>, naam bijv. <code>boodschappen-mr</code>, Analytics mag uit.</li>
+    <li>Links: <b>Bouwen → Firestore Database → Database maken</b>, kies <b>Productiemodus</b> en regio <code>eur3 (europe-west)</code>.</li>
+    <li>Links: <b>Bouwen → Authentication → Aan de slag → Inlogmethode → Anoniem</b> aanzetten.</li>
+    <li>Firestore → tabblad <b>Regels</b>: plak de regels hieronder en klik <b>Publiceren</b>.</li>
+    <li>Tandwiel → <b>Projectinstellingen</b> → onderaan bij "Je apps" klik <b>&lt;/&gt; Web</b>, registreer de app en kopieer het <code>firebaseConfig</code>-blok.</li>
+    <li>Plak dat blok hieronder, kies samen een geheime huishoudcode (bijv. een lang wachtwoord dat alleen jullie kennen) en klik <b>Koppelen</b>. Romy doet daarna alleen stap 7 op haar telefoon met dezelfde config en code.</li>
+  </ol>
+  <details><summary>Firestore-regels om te plakken</summary>
+  <pre>rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /households/{code} {
+      allow read, write: if request.auth != null
+        &amp;&amp; code.size() &gt;= 12;
+    }
+  }
+}</pre>
+  <p class="tiny">De huishoudcode werkt als wachtwoord: kies er een van minstens 12 tekens en deel hem alleen met Romy.</p></details>
+  <label>Firebase-config (plak het hele firebaseConfig-blok)</label>
+  <textarea id="fb-config" rows="5" placeholder='const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };'></textarea>
+  <label>Huishoudcode (min. 12 tekens, alleen jullie twee)</label>
+  <input id="fb-household" placeholder="bijv. een lange geheime zin">
+  <button onclick="connectFirebase()">Koppelen en live delen</button>`}
+  </div>
+
+  <div class="card"><h2>App op je beginscherm</h2>
+  <ol class="small"><li>Open deze pagina in <b>Safari</b> (niet in de chat-browser).</li>
+  <li>Tik op het <b>Deel</b>-icoon onderin.</li><li>Tik <b>Zet op beginscherm</b> → <b>Voeg toe</b>.</li>
+  <li>Open de app daarna altijd via dat icoon. Romy doet hetzelfde op haar telefoon.</li></ol></div>
+
+  <div class="card"><h2>Back-up</h2>
+  <div class="row"><button class="secondary" onclick="exportData()">⬇️ Exporteer gegevens</button>
+  <button class="secondary" onclick="document.getElementById('imp').click()">⬆️ Importeer</button></div>
+  <input type="file" id="imp" accept=".json" class="hidden" onchange="importData(this)">
+  <p class="tiny">Stuur een export naar Dex in de chat als je wilt dat hij meekijkt of de Picnic-prijzen bijwerkt.</p></div>`;
+}
+function toggleAlmost(i){S.standards[i].almost=!S.standards[i].almost;save();render()}
+function markBought(i){S.standards[i].last=Date.now();S.standards[i].almost=false;save();render()}
+function delStandard(i){S.standards.splice(i,1);save();render()}
+function addStandard(){const n=$("#s-name").value.trim();if(!n)return;
+  S.standards.push({id:uid(),name:n,qty:1,unit:"stuk",cat:$("#s-cat").value,weeks:+$("#s-weeks").value,last:null,almost:true});save();render()}
+function addFridge(){const n=$("#f-name").value.trim();if(!n)return;
+  S.fridge.push({name:n,qty:+$("#f-qty").value||1,unit:$("#f-unit").value});save();render()}
+function delFridge(i){S.fridge.splice(i,1);save();render()}
+function moveCat(i,dir){const j=i+dir;if(j<0||j>=S.catOrder.length)return;
+  [S.catOrder[i],S.catOrder[j]]=[S.catOrder[j],S.catOrder[i]];save();render()}
+function exportData(){const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:"application/json"}));
+  a.download="boodschappen-export.json";a.click()}
+function importData(input){const f=input.files[0];if(!f)return;f.text().then(t=>{
+  try{const d=JSON.parse(t);if(!d.recipes)throw 0;if(confirm("Huidige gegevens vervangen door deze import?")){S=d;save();render()}}
+  catch(e){alert("Dit bestand kon ik niet lezen.")}})}
+// ---- Firebase (optioneel, live delen) ----
+function parseConfig(text){
+  const grab=k=>{const m=text.match(new RegExp(k+'\\s*:\\s*["\']([^"\']+)["\']'));return m?m[1]:null};
+  const cfg={apiKey:grab("apiKey"),authDomain:grab("authDomain"),projectId:grab("projectId"),
+    storageBucket:grab("storageBucket"),messagingSenderId:grab("messagingSenderId"),appId:grab("appId")};
+  return cfg.apiKey&&cfg.projectId?cfg:null;
+}
+async function connectFirebase(){
+  const cfg=parseConfig($("#fb-config").value),house=$("#fb-household").value.trim();
+  if(!cfg)return alert("Ik herken de Firebase-config niet. Plak het hele firebaseConfig-blok.");
+  if(house.length<12)return alert("Kies een huishoudcode van minstens 12 tekens.");
+  localStorage.setItem("boodschappen-firebase",JSON.stringify({config:cfg,household:house}));
+  await initFirebase();render();
+}
+function disconnectFirebase(){localStorage.removeItem("boodschappen-firebase");location.reload()}
+async function initFirebase(){
+  const fb=JSON.parse(localStorage.getItem("boodschappen-firebase")||"null");
+  if(!fb)return;
+  try{
+    const {initializeApp}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js");
+    const {getAuth,signInAnonymously}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js");
+    const {getFirestore,doc,onSnapshot,setDoc}=await import("https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js");
+    const app=initializeApp(fb.config);
+    await signInAnonymously(getAuth(app));
+    const ref=doc(getFirestore(app),"households",fb.household);
+    const clientId=uid();
+    window.__fbSave=state=>setDoc(ref,{state:JSON.stringify(state),updatedAt:state.updatedAt,clientId}).catch(()=>{});
+    onSnapshot(ref,snap=>{const d=snap.data();if(!d||d.clientId===clientId)return;
+      if(d.updatedAt>(S.updatedAt||0)){applyingRemote=true;S=JSON.parse(d.state);
+        localStorage.setItem("boodschappen-v1",JSON.stringify(S));render();applyingRemote=false}});
+    $("#syncState").textContent="live gedeeld met Romy 💚";
+  }catch(e){$("#syncState").textContent="database niet bereikbaar, werkt lokaal"}
+}
+// ---- Dex easter egg ----
+const DEX={
+ begroeting:["Hoi! Weekmenu al rond? Ik heb de afwas alvast laag gehouden. 🤖","Boodschappen-time! Vomar voor de koopjes, Picnic voor de rest.","Zin in crispy rice? Ik ruik het al."],
+ menu:["Menu staat! Groentezakken netjes over twee dagen verdeeld.","Kijk, zo gooi je niks weg. Slim gepland, al zeg ik het zelf.","Woensdag snel, vrijdag normaal. Precies zoals jullie ritme."],
+ lijst:["Lijst gesplitst! Goedkoopste winkel wint, altijd.","Vomar-lijst staat op looproute. Niet meer teruglopen!","Picnic-deel klaar om te bestellen. Jullie besparen weer."],
+ klaar:["Alles afgevinkt. Boodschappen: voltooid! 🎉","Klaar! Nu alleen nog koken... en weinig afwas.","Topteam, jij en Romy. Eet smakelijk vanavond!"],
+ restjes:["Restjesdag! Koelkast leeg, portemonnee blij.","Opmaken wat er ligt, dat is pas optimaliseren.","Restjes worden feestjes. Vertrouw me."]
+};
+let dexTimer=null,dexShown={};
+function dexSay(kind){
+  const opts=DEX[kind]||DEX.begroeting;
+  const b=$("#dexBubble");b.textContent=opts[Math.floor(Math.random()*opts.length)];
+  b.style.display="block";clearTimeout(dexTimer);
+  dexTimer=setTimeout(()=>b.style.display="none",6000);
+}
+$("#dexImg").addEventListener("click",()=>dexSay(["begroeting","menu","lijst"][Math.floor(Math.random()*3)]));
+// ---- Navigatie & start ----
+function render(){renderMenu();renderList();renderProducts();renderMore()}
+$$("nav button").forEach(b=>b.addEventListener("click",()=>{
+  $$("nav button").forEach(x=>x.classList.toggle("on",x===b));
+  ["menu","lijst","producten","meer"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==b.dataset.tab));
+  window.scrollTo(0,0);
+}));
+render();initFirebase();
+setTimeout(()=>dexSay("begroeting"),800);
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+</script>
+</body></html>
